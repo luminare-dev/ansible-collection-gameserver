@@ -8,6 +8,13 @@ the Conventional Commit titles of the merged pull requests; do not edit entries 
 <!-- release-please inserts each new release above the first line that starts with "## ["
      (or "## " and a digit). Keep the "Origin" entry below as the last entry of this file. -->
 
+## [0.2.1](https://github.com/luminare-dev/ansible-collection-gameserver/compare/v0.2.0...v0.2.1) (2026-12-25)
+
+
+### Fixed
+
+* refresh the apt cache when the package lists are missing ([#29](https://github.com/luminare-dev/ansible-collection-gameserver/issues/29)) ([30d96a9](https://github.com/luminare-dev/ansible-collection-gameserver/commit/30d96a973dd920847aec91b8da4af9db268f10bb))
+
 ## [0.2.0](https://github.com/luminare-dev/ansible-collection-gameserver/compare/v0.1.0...v0.2.0) (2026-10-22)
 
 
