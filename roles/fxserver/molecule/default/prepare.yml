@@ -80,3 +80,19 @@
         owner: root
         group: root
         mode: "0644"
+
+    # Regression test for the apt cache check: the lists folder now looks fresh but holds no
+    # package lists, as in an image built minutes before the run. Converge has to refresh them.
+    - name: Find the downloaded apt package lists
+      ansible.builtin.find:
+        paths: /var/lib/apt/lists
+        file_type: file
+      register: fxserver_test_lists
+
+    - name: Empty the apt package lists
+      ansible.builtin.file:
+        path: "{{ item.path }}"
+        state: absent
+      loop: "{{ fxserver_test_lists.files }}"
+      loop_control:
+        label: "{{ item.path | basename }}"
