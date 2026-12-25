@@ -39,7 +39,7 @@ Install the collection from a release tag (needs `git` on the controller):
 
 <!-- x-release-please-start-version -->
 ```bash
-ansible-galaxy collection install git+https://github.com/luminare-dev/ansible-collection-gameserver.git,v0.2.0
+ansible-galaxy collection install git+https://github.com/luminare-dev/ansible-collection-gameserver.git,v0.2.1
 ```
 <!-- x-release-please-end -->
 
