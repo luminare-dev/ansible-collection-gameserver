@@ -278,7 +278,8 @@ def start_txadmin(art: Path, cwd: Path, env: dict[str, str]) -> subprocess.Popen
     """Start run.sh without +exec (txAdmin mode), as the unit of fxserver_mode: txadmin does."""
     clean = {k: v for k, v in os.environ.items() if not k.startswith("TXHOST_")}
     return subprocess.Popen(["bash", str(art / "run.sh")], cwd=cwd, stdin=subprocess.PIPE,
-                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, env={**clean, "FAKE_CLIENTS": "2", **env})
+                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+                            env={**clean, "FAKE_CLIENTS": "2", **env})
 
 
 def wait_for(url: str, proc: subprocess.Popen) -> None:
