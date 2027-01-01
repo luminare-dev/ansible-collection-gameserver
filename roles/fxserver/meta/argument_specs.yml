@@ -47,7 +47,7 @@ argument_specs:
         default: >-
           https://cfx-downloads.akamaized.net/prod/01a23105-a67f-78e3-9b08-b9484342f464/fx.tar.xz
         description:
-          - Download URL of fxserver_build (fx.tar.xz). A path that names another build number is refused.
+          - Download URL of fxserver_build (fx.tar.xz). A download that is another build is refused.
           - Only used when the build is not on disk yet.
       fxserver_artifact_sha256:
         type: str
@@ -113,11 +113,13 @@ argument_specs:
             type: str
             default: "on"
             choices: ["on", legacy, "off"]
-            description: onesync convar, set on the command line of the unit (plain mode only).
+            description: >-
+              onesync convar, set on the command line of the unit (plain mode, also with a
+              server-data repository).
           enforce_game_build:
             type: str
             default: ""
-            description: sv_enforceGameBuild (no quotes or line breaks); empty leaves it out.
+            description: sv_enforceGameBuild (letters, digits and _); empty leaves it out.
           master1_disabled:
             type: bool
             default: true

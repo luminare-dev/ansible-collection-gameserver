@@ -72,12 +72,10 @@ answer.
 **Fix:** find the cause on that host ([runbook](runbook.md)), fix it in the inventory, and run the
 playbook again; hosts that already run the requested build report no change.
 
-## The fxserver role stops with "Build … is not on this host yet, so it is downloaded"
+## The fxserver role stops with "The download at fxserver_artifact_url is not build …"
 
-**Cause:** `fxserver_build` names a build that is not in `/opt/fxserver/artifacts/` yet, and
-`fxserver_artifact_url` or `fxserver_artifact_sha256` belongs to another build, or
-`fxserver_artifact_sha256` is not 64 lower-case hex digits. Usually only `fxserver_build` was
-changed.
+**Cause:** `fxserver_artifact_url` and `fxserver_artifact_sha256` belong to another build than
+`fxserver_build`. Usually only `fxserver_build` was changed. Nothing was switched.
 
 **Fix:** set the build, its download URL and its sha256 together, as described in the
 [upgrade guide](upgrade.md#update). A rollback to a build that is still on disk needs only

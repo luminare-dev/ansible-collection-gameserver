@@ -109,28 +109,38 @@
         fxserver_test_builds: ["35245", "35246"]
         fxserver_test_backups: ["pre-update-35245-to-35246"]
 
-# The official address does not name the build, so changing only the number must not install the
-# default download under that number.
-- name: A new build number with the default download is refused
+# The download address and its sha256 can belong together and still be another build than
+# fxserver_build: the role must look into the unpacked server before it switches.
+- name: A new build number with the download of another build is refused
   hosts: all
   gather_facts: false
   tasks:
-    - name: Run the role with only fxserver_build changed
+    - name: Run the role with a new number and the download of 35246
       block:
-        - name: Apply the role with fxserver_build 38790 and the default download
+        - name: Apply the role with fxserver_build 35248 and the download of 35246
           ansible.builtin.include_role:
             name: fxserver
           vars:
-            fxserver_build: 38790
+            fxserver_build: 35248
+            fxserver_artifact_url: file:///opt/fake/35246/fx.tar.xz
+            fxserver_artifact_sha256: "{{ fxserver_test_fake_artifact.stat.checksum }}"
 
-        - name: Fail, the default download is another build
+        - name: Fail, the download is another build
           ansible.builtin.fail:
-            msg: The role accepted the default download as build 38790.
+            msg: The role accepted the download of 35246 as build 35248.
       rescue:
-        - name: Check that the role stopped before the download
+        - name: Check that the role stopped and said why
           ansible.builtin.assert:
             that:
-              - ansible_failed_result.msg is search('Build 38790 is not on this host yet')
+              - ansible_failed_result.msg is search('is not build 35248')
+
+    - name: Check that 35246 still runs and nothing was switched or backed up
+      ansible.builtin.include_tasks: tasks/check_build.yml
+      vars:
+        fxserver_test_current: "35246"
+        fxserver_test_previous: "35245"
+        fxserver_test_builds: ["35245", "35246"]
+        fxserver_test_backups: ["pre-update-35245-to-35246"]
 
 # /etc/nftables.d alone (no /etc/nftables.conf, no nft) is an incomplete firewall layout: the role
 # must stop at its checks instead of failing later in the validation of the drop-in.
@@ -238,6 +248,7 @@
         - {hostname: 'Test" +quit "'}
         - {project_desc: "Line one\nquit"}
         - {resources: ["fake; quit"]}
+        - {enforce_game_build: "3095; quit"}
       loop_control:
         loop_var: fxserver_test_cfg
 

@@ -71,8 +71,8 @@ Every variable is validated by `meta/argument_specs.yml`.
 | `fxserver_server_data_dir` | path | `{{ fxserver_base_dir }}/server-data` | server-data (`server.cfg`, `secrets.cfg`, resources); working directory of the unit. |
 | `fxserver_txdata_dir` | path | `{{ fxserver_base_dir }}/txData` | txData directory; created empty and included in backups. |
 | `fxserver_build` | int | `38435` | Build number to run. A build that is not on disk yet is downloaded from `fxserver_artifact_url`; one that is (the previous build, for example) is switched to without a download. |
-| `fxserver_artifact_url` | str | the official download of build 38435 | Download URL of `fxserver_build` (`fx.tar.xz`); a path that names another build number is refused. Only used when the build is not on disk yet. |
-| `fxserver_artifact_sha256` | str | `16fcffd53a30a3909cbb2cfd26f89f950a59452792cafd0eda2174bdfeef9b2f` | sha256 of the download; required, the download fails when it differs. The platform publishes no checksums; record it from your own download ([upgrade guide](../../docs/upgrade.md)). |
+| `fxserver_artifact_url` | str | the official download of build 38435 | Download URL of `fxserver_build` (`fx.tar.xz`). Only used when the build is not on disk yet; the role refuses a download that is another build. |
+| `fxserver_artifact_sha256` | str | `1b58507f68086ca3578c187f31e7b4a2259b7192d76b0c80cfc1af682fdf2be9` | sha256 of the download; required, the download fails when it differs. The platform publishes no checksums; record it from your own download ([upgrade guide](../../docs/upgrade.md)). |
 | `fxserver_keep_builds` | int | `2` | Build directories kept on disk, in this order: the active build, the previous build, then the highest build numbers. |
 | `fxserver_server_data_repo` | str | `""` | Git URL of your server-data repository; empty means the role writes a minimal `server.cfg` from `fxserver_cfg`. The repository's `server.cfg` must contain `exec secrets.cfg`; keep `secrets.cfg` and `cache/` out of it (`.gitignore`). |
 | `fxserver_server_data_version` | str | `main` | Branch, tag or commit of `fxserver_server_data_repo`. |
@@ -113,8 +113,8 @@ Keys of `fxserver_cfg` (unknown keys are refused; the text values are written in
 | `project_desc` | `A game server set up with Ansible.` | `sets sv_projectDesc` (at most 250 characters) |
 | `locale` | `en-US` | `sets locale` |
 | `max_clients` | `32` | `sv_maxclients` (1-2048; from 32 `onesync` must be `on` or `legacy`, above 64 `on`) |
-| `onesync` | `"on"` | `+set onesync` on the command line of the unit (`on`, `legacy` or `off`); in txAdmin mode set it in txAdmin |
-| `enforce_game_build` | `""` | `sv_enforceGameBuild` (left out when empty) |
+| `onesync` | `"on"` | `+set onesync` on the command line of the unit (`on`, `legacy` or `off`), also with a server-data repository; in txAdmin mode set it in txAdmin |
+| `enforce_game_build` | `""` | `sv_enforceGameBuild` (letters, digits and `_`; left out when empty) |
 | `master1_disabled` | `true` | `sv_master1 ""`: disables the connect button in the server browser. It does **not** de-list the server; use `lan` for that. |
 | `lan` | `false` | `sv_lan true` when `true`: LAN-only, the server does not appear in the public server list. The role still requires `fxserver_license_key`. |
 | `appear_allowlisted` | `true` | `sets sv_appearAllowlisted true`: a lock icon in the server browser |

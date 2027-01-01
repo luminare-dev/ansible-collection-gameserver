@@ -92,7 +92,6 @@
             sv_hostname "Molecule upgrade test"
             sets sv_projectName "Molecule upgrade"
             sv_maxclients 16
-            set onesync on
             exec secrets.cfg
       loop_control:
         label: "{{ item.name }}"

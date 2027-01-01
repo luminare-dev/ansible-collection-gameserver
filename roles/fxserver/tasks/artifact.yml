@@ -31,21 +31,11 @@
       ansible.builtin.assert:
         that:
           - fxserver_artifact_sha256 is match('^[0-9a-f]{64}$')
-          - __fxserver_url_builds | difference([__fxserver_build | string]) | length == 0
-          - >-
-            __fxserver_known_downloads[fxserver_artifact_sha256] | default(__fxserver_build | string)
-            == __fxserver_build | string
         fail_msg: >-
           Build {{ __fxserver_build }} is not on this host yet, so it is downloaded:
-          fxserver_artifact_url must be the download of that build (not of another build
-          number) and fxserver_artifact_sha256 its sha256 (64 lower-case hex digits). Set all
-          three together; see docs/upgrade.md.
+          fxserver_artifact_sha256 must be the sha256 of its download (64 lower-case hex digits).
+          See docs/upgrade.md.
         quiet: true
-      vars:
-        # The older download addresses and mirrors have a folder <build> or <build>-<commit>. The
-        # current official address has only a random ID, so the sha256 alone ties it to the build.
-        __fxserver_url_builds: >-
-          {{ fxserver_artifact_url | regex_findall('/([0-9]{4,})(?:-[0-9a-f]{40})?(?=/)') }}
 
     - name: Remove leftovers of an interrupted download
       ansible.builtin.file:
@@ -88,6 +78,31 @@
         get_checksum: false
       register: __fxserver_unpacked_run_sh
       failed_when: not __fxserver_unpacked_run_sh.stat.exists
+
+    # The official address does not name the build, so a run where only fxserver_build was changed
+    # would install the old download under the new number. The server program has its version inside.
+    - name: Look for the build number in the server program
+      ansible.builtin.command:
+        argv:
+          - grep
+          - --quiet
+          - --text
+          - --extended-regexp
+          - 'v[0-9]+[.][0-9]+[.][0-9]+[.]{{ __fxserver_build }} linux'
+          - "{{ fxserver_artifacts_dir }}/.{{ __fxserver_build }}.partial/alpine/opt/cfx-server/FXServer"
+      register: __fxserver_unpacked_version
+      changed_when: false
+      failed_when: false
+
+    - name: Check that the download is the requested build
+      ansible.builtin.assert:
+        that:
+          - __fxserver_unpacked_version.rc == 0
+        fail_msg: >-
+          The download at fxserver_artifact_url is not build {{ __fxserver_build }}. Nothing was
+          switched. Set fxserver_build, fxserver_artifact_url and fxserver_artifact_sha256
+          together; see docs/upgrade.md.
+        quiet: true
 
     - name: Move the unpacked build into place
       ansible.builtin.command:

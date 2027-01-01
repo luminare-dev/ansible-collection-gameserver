@@ -39,7 +39,7 @@ The full table, with the keys of `fxserver_cfg`, is in the
 | Option | Type | Default | Description |
 |---|---|---|---|
 | `fxserver_build` | int | `38435` | Build number to run; with a new build also set the next two ([upgrade guide](upgrade.md#update)). |
-| `fxserver_artifact_url` | str | the official download of build 38435 | Download URL of the build; a path that names another build number is refused. |
+| `fxserver_artifact_url` | str | the official download of build 38435 | Download URL of the build; the role refuses a download that is another build. |
 | `fxserver_artifact_sha256` | str | sha256 of that download | Required; the download fails when it differs. |
 | `fxserver_license_key` | str | `""` | Server license key (secret, see below); required to start the server. |
 | `fxserver_server_data_repo` | str | `""` | Git URL of your server-data; empty writes a minimal `server.cfg` from `fxserver_cfg`. |

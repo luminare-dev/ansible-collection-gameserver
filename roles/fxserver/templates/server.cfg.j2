@@ -1,4 +1,4 @@
-# {{ ansible_managed }}
+# {{ ansible_managed | replace(';', ',') }}
 # No semicolons in comments: the server runs the text after one as a command.
 # Minimal server.cfg written by luminare.gameserver.fxserver (fxserver_cfg). Secrets such as the
 # license key are in secrets.cfg (mode 0600), which the last line runs.
@@ -11,7 +11,7 @@ sets sv_projectName "{{ cfg.project_name }}"
 sets sv_projectDesc "{{ cfg.project_desc }}"
 sets locale "{{ cfg.locale }}"
 sv_maxclients {{ cfg.max_clients | int }}
-# onesync is set on the command line of fxserver.service: it cannot be changed from this file.
+# onesync cannot be set in this file. It is on the command line of fxserver.service, or in txAdmin.
 {% if cfg.enforce_game_build | string | length > 0 %}
 sv_enforceGameBuild {{ cfg.enforce_game_build }}
 {% endif %}
