@@ -125,7 +125,7 @@
           - "('EnvironmentFiles=' ~ env_file ~ ' (ignore_errors=no)') in txadmin_test_unit.stdout_lines"
           - "('Environment=TXHOST_DATA_PATH=' ~ txdata) in txadmin_test_unit.stdout_lines"
           - txadmin_test_unit.stdout is search('DropInPaths=.*' ~ dropin)
-          - txadmin_test_unit.stdout is search('argv[[][]]=/bin/bash /opt/fxserver/artifacts/current/run[.]sh ;')
+          - txadmin_test_unit.stdout is search('argv[[][]]=/bin/bash -c .* /opt/fxserver/artifacts/current/run[.]sh ;')
           - txadmin_test_unit.stdout is not search('[+]exec')
 
     - name: Query the web port of the fake txAdmin

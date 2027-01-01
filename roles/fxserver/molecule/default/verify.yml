@@ -94,7 +94,8 @@
           - systemctl
           - show
           - fxserver.service
-          - --property=ActiveState,UnitFileState,User,NoNewPrivileges,ProtectSystem,ReadWritePaths,WorkingDirectory
+          - --property=ActiveState,UnitFileState,User,NoNewPrivileges,ProtectSystem,ReadWritePaths
+          - --property=WorkingDirectory,ExecStart,NRestarts
       register: fxserver_test_unit_show
       changed_when: false
 
@@ -108,6 +109,9 @@
           - "'ProtectSystem=strict' in fxserver_test_unit_show.stdout_lines"
           - "('ReadWritePaths=' ~ base) in fxserver_test_unit_show.stdout_lines"
           - "('WorkingDirectory=' ~ server_data) in fxserver_test_unit_show.stdout_lines"
+          # It stayed up: the fake quits like the real server when its console input ends.
+          - "'NRestarts=0' in fxserver_test_unit_show.stdout_lines"
+          - fxserver_test_unit_show.stdout is search('/current/run[.]sh [+]set onesync on [+]exec server[.]cfg ;')
 
     - name: Query /info.json, /dynamic.json and /players.json of the fake server
       ansible.builtin.uri:

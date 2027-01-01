@@ -113,7 +113,7 @@ Keys of `fxserver_cfg` (unknown keys are refused; the text values are written in
 | `project_desc` | `A game server set up with Ansible.` | `sets sv_projectDesc` (at most 250 characters) |
 | `locale` | `en-US` | `sets locale` |
 | `max_clients` | `32` | `sv_maxclients` (1-2048; from 32 `onesync` must be `on` or `legacy`, above 64 `on`) |
-| `onesync` | `"on"` | `set onesync` (`on`, `legacy` or `off`) |
+| `onesync` | `"on"` | `+set onesync` on the command line of the unit (`on`, `legacy` or `off`); in txAdmin mode set it in txAdmin |
 | `enforce_game_build` | `""` | `sv_enforceGameBuild` (left out when empty) |
 | `master1_disabled` | `true` | `sv_master1 ""`: disables the connect button in the server browser. It does **not** de-list the server; use `lan` for that. |
 | `lan` | `false` | `sv_lan true` when `true`: LAN-only, the server does not appear in the public server list. The role still requires `fxserver_license_key`. |

@@ -113,7 +113,7 @@ argument_specs:
             type: str
             default: "on"
             choices: ["on", legacy, "off"]
-            description: onesync convar.
+            description: onesync convar, set on the command line of the unit (plain mode only).
           enforce_game_build:
             type: str
             default: ""

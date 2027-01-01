@@ -22,12 +22,17 @@ WorkingDirectory={{ fxserver_server_data_dir }}
 # (admins, settings, logs) in {{ fxserver_txdata_dir }} from its first start on; the other TXHOST_*
 # settings come from the txadmin role's drop-in fxserver.service.d/10-txadmin.conf.
 Environment="TXHOST_DATA_PATH={{ fxserver_txdata_dir }}"
-ExecStart=/bin/bash {{ fxserver_artifacts_dir }}/current/run.sh
-{% else %}
-ExecStart=/bin/bash {{ fxserver_artifacts_dir }}/current/run.sh +exec server.cfg
 {% endif %}
-Restart=on-failure
+# The server quits as if Ctrl-C was pressed when its console input ends, which is what systemd's
+# default (/dev/null) does. "sleep" keeps an input open that never sends anything, and "exec"
+# makes the server the main process of the unit.
+ExecStart=/bin/bash -c 'exec /bin/bash "$$0" "$$@" < <(exec sleep infinity)' {{ fxserver_artifacts_dir }}/current/run.sh{{ __fxserver_start_args }}
+# "always": the server also exits with status 0 when the license check fails for a moment.
+# The growing delay keeps a server that cannot start from being rate limited by that check.
+Restart=always
 RestartSec=10
+RestartSteps=5
+RestartMaxDelaySec=120
 TimeoutStopSec=60
 KillMode=mixed
 SyslogIdentifier=fxserver
