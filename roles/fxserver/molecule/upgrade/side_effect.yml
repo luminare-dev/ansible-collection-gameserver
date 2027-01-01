@@ -109,6 +109,29 @@
         fxserver_test_builds: ["35245", "35246"]
         fxserver_test_backups: ["pre-update-35245-to-35246"]
 
+# The official address does not name the build, so changing only the number must not install the
+# default download under that number.
+- name: A new build number with the default download is refused
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: Run the role with only fxserver_build changed
+      block:
+        - name: Apply the role with fxserver_build 38790 and the default download
+          ansible.builtin.include_role:
+            name: fxserver
+          vars:
+            fxserver_build: 38790
+
+        - name: Fail, the default download is another build
+          ansible.builtin.fail:
+            msg: The role accepted the default download as build 38790.
+      rescue:
+        - name: Check that the role stopped before the download
+          ansible.builtin.assert:
+            that:
+              - ansible_failed_result.msg is search('Build 38790 is not on this host yet')
+
 # /etc/nftables.d alone (no /etc/nftables.conf, no nft) is an incomplete firewall layout: the role
 # must stop at its checks instead of failing later in the validation of the drop-in.
 - name: A drop-in directory without /etc/nftables.conf stops the run before any change

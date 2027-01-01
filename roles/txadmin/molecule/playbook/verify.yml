@@ -88,10 +88,10 @@
         return_content: true
       register: txadmin_playbook_info
 
-    - name: Check the game server (build 35245, slots from the example)
+    - name: Check the game server (build 38435, slots from the example)
       ansible.builtin.assert:
         that:
-          - (txadmin_playbook_info.content | from_json).server == 'FXServer-master SERVER v1.0.0.35245 linux'
+          - (txadmin_playbook_info.content | from_json).server == 'FXServer-master SERVER v1.0.0.38435 linux'
           - (txadmin_playbook_info.content | from_json).vars.sv_maxClients == '32'
 
     - name: Query /perf/ without credentials (the example turns the observability toggle on)

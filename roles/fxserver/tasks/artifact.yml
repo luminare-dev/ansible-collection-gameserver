@@ -31,13 +31,21 @@
       ansible.builtin.assert:
         that:
           - fxserver_artifact_sha256 is match('^[0-9a-f]{64}$')
-          - fxserver_artifact_url is search('/' ~ __fxserver_build ~ '[-/]')
+          - __fxserver_url_builds | difference([__fxserver_build | string]) | length == 0
+          - >-
+            __fxserver_known_downloads[fxserver_artifact_sha256] | default(__fxserver_build | string)
+            == __fxserver_build | string
         fail_msg: >-
           Build {{ __fxserver_build }} is not on this host yet, so it is downloaded:
-          fxserver_artifact_url must be the download of that build (its path names the build
+          fxserver_artifact_url must be the download of that build (not of another build
           number) and fxserver_artifact_sha256 its sha256 (64 lower-case hex digits). Set all
           three together; see docs/upgrade.md.
         quiet: true
+      vars:
+        # The older download addresses and mirrors have a folder <build> or <build>-<commit>. The
+        # current official address has only a random ID, so the sha256 alone ties it to the build.
+        __fxserver_url_builds: >-
+          {{ fxserver_artifact_url | regex_findall('/([0-9]{4,})(?:-[0-9a-f]{40})?(?=/)') }}
 
     - name: Remove leftovers of an interrupted download
       ansible.builtin.file:

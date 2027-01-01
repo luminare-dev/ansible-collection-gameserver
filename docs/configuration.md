@@ -27,7 +27,7 @@ else comes from the role variables below. The example inventory
 | `group_vars/gameservers/main.yml` | `fxserver_mode: txadmin`, a minimal `server.cfg` with a neutral name (`fxserver_cfg`), the nightly backup, and for txAdmin its public URL, slot limit, game, master account name and one firewall source. |
 | `group_vars/gameservers/secrets.yml` | `CHANGE_ME_` placeholders for the license key, the API token, the master account's bcrypt hash and the `/perf/` password. Replace them and encrypt the file. |
 
-The server build is the role default (build 35245 with its sha256); to pin another, set
+The server build is the role default (build 38435 with its sha256); to pin another, set
 `fxserver_build`, `fxserver_artifact_url` and `fxserver_artifact_sha256` together
 ([upgrade guide](upgrade.md#update)).
 
@@ -38,8 +38,8 @@ The full table, with the keys of `fxserver_cfg`, is in the
 
 | Option | Type | Default | Description |
 |---|---|---|---|
-| `fxserver_build` | int | `35245` | Build number to run; with a new build also set the next two ([upgrade guide](upgrade.md#update)). |
-| `fxserver_artifact_url` | str | the official download of build 35245 | Download URL of the build; its path must name the build number. |
+| `fxserver_build` | int | `38435` | Build number to run; with a new build also set the next two ([upgrade guide](upgrade.md#update)). |
+| `fxserver_artifact_url` | str | the official download of build 38435 | Download URL of the build; a path that names another build number is refused. |
 | `fxserver_artifact_sha256` | str | sha256 of that download | Required; the download fails when it differs. |
 | `fxserver_license_key` | str | `""` | Server license key (secret, see below); required to start the server. |
 | `fxserver_server_data_repo` | str | `""` | Git URL of your server-data; empty writes a minimal `server.cfg` from `fxserver_cfg`. |

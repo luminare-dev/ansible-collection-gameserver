@@ -1,6 +1,6 @@
 # Settings of the example game server. Every variable is described in roles/fxserver/README.md,
 # roles/txadmin/README.md and docs/configuration.md. The server build is the role default
-# (Recommended build 35245 with its sha256); to pin another one, set fxserver_build,
+# (Recommended build 38435 with its sha256); to pin another one, set fxserver_build,
 # fxserver_artifact_url and fxserver_artifact_sha256 together (docs/upgrade.md).
 
 # Run txAdmin, which starts the game server after its one-time web setup; the playbook then also

@@ -75,7 +75,7 @@ playbook again; hosts that already run the requested build report no change.
 ## The fxserver role stops with "Build … is not on this host yet, so it is downloaded"
 
 **Cause:** `fxserver_build` names a build that is not in `/opt/fxserver/artifacts/` yet, and
-`fxserver_artifact_url` does not name that build number in its path, or
+`fxserver_artifact_url` or `fxserver_artifact_sha256` belongs to another build, or
 `fxserver_artifact_sha256` is not 64 lower-case hex digits. Usually only `fxserver_build` was
 changed.
 

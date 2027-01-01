@@ -70,8 +70,8 @@ Every variable is validated by `meta/argument_specs.yml`.
 | `fxserver_artifacts_dir` | path | `{{ fxserver_base_dir }}/artifacts` | Unpacked builds (`<build>/`) and the links `current` and `previous`. |
 | `fxserver_server_data_dir` | path | `{{ fxserver_base_dir }}/server-data` | server-data (`server.cfg`, `secrets.cfg`, resources); working directory of the unit. |
 | `fxserver_txdata_dir` | path | `{{ fxserver_base_dir }}/txData` | txData directory; created empty and included in backups. |
-| `fxserver_build` | int | `35245` | Build number to run. A build that is not on disk yet is downloaded from `fxserver_artifact_url`; one that is (the previous build, for example) is switched to without a download. |
-| `fxserver_artifact_url` | str | the official download of build 35245 | Download URL of `fxserver_build` (`fx.tar.xz`); its path must name the build number. Only used when the build is not on disk yet. |
+| `fxserver_build` | int | `38435` | Build number to run. A build that is not on disk yet is downloaded from `fxserver_artifact_url`; one that is (the previous build, for example) is switched to without a download. |
+| `fxserver_artifact_url` | str | the official download of build 38435 | Download URL of `fxserver_build` (`fx.tar.xz`); a path that names another build number is refused. Only used when the build is not on disk yet. |
 | `fxserver_artifact_sha256` | str | `16fcffd53a30a3909cbb2cfd26f89f950a59452792cafd0eda2174bdfeef9b2f` | sha256 of the download; required, the download fails when it differs. The platform publishes no checksums; record it from your own download ([upgrade guide](../../docs/upgrade.md)). |
 | `fxserver_keep_builds` | int | `2` | Build directories kept on disk, in this order: the active build, the previous build, then the highest build numbers. |
 | `fxserver_server_data_repo` | str | `""` | Git URL of your server-data repository; empty means the role writes a minimal `server.cfg` from `fxserver_cfg`. The repository's `server.cfg` must contain `exec secrets.cfg`; keep `secrets.cfg` and `cache/` out of it (`.gitignore`). |

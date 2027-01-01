@@ -15,6 +15,7 @@ import contextlib
 import io
 import json
 import os
+import re
 import shutil
 import socket
 import subprocess
@@ -248,6 +249,23 @@ class ConfigTemplateTest(unittest.TestCase):
     def test_onesync_is_not_set_in_the_config_file(self):
         text = (ROOT / "roles" / "fxserver" / "templates" / "server.cfg.j2").read_text(encoding="utf-8")
         self.assertNotIn("set onesync", text)
+
+
+class DefaultBuildTest(unittest.TestCase):
+    def test_default_download_is_known_and_used_everywhere(self):
+        defaults = (ROOT / "roles/fxserver/defaults/main.yml").read_text(encoding="utf-8")
+        build = re.search(r"^fxserver_build: (\d+)$", defaults, re.M)[1]
+        sha256 = re.search(r"^fxserver_artifact_sha256: ([0-9a-f]{64})$", defaults, re.M)[1]
+        url = re.search(r"^  (https://\S+/fx\.tar\.xz)$", defaults, re.M)[1]
+        known = (ROOT / "roles/fxserver/vars/main.yml").read_text(encoding="utf-8")
+        self.assertIn(f'  {sha256}: "{build}"\n', known)
+        for path, values in (("roles/fxserver/meta/argument_specs.yml", (build, sha256, url)),
+                             ("docs/upgrade.md", (build, sha256, url)),
+                             ("tests/e2e/check.yml", (f"e2e_build: {build}",)),
+                             (".github/workflows/e2e.yml", (f"[.]{build}( |$)",))):
+            text = (ROOT / path).read_text(encoding="utf-8")
+            for value in values:
+                self.assertIn(value, text, path)
 
 
 class StartupTest(unittest.TestCase):

@@ -61,3 +61,10 @@ __fxserver_nft_dropin: /etc/nftables.d/45-fxserver.nft
 # the luminare.infra_edge base role).
 __fxserver_nft_table_re: '^[ \t]*table[ \t]+inet[ \t]+filter\b'
 __fxserver_nft_include_re: '^[ \t]*include[ \t]+"/etc/nftables[.]d/[*][.]nft"[ \t]*$'
+
+# sha256 of the downloads that were a default of this role, and their builds. The official address
+# does not name the build, so this catches a run where only fxserver_build was changed, which would
+# otherwise install the default build under another number. Add the new default on every update.
+__fxserver_known_downloads:
+  16fcffd53a30a3909cbb2cfd26f89f950a59452792cafd0eda2174bdfeef9b2f: "35245"
+  1b58507f68086ca3578c187f31e7b4a2259b7192d76b0c80cfc1af682fdf2be9: "38435"

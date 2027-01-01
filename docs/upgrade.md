@@ -31,7 +31,7 @@ Plan a check once a month.
 - The platform supports a Recommended build until 6 weeks after the next Recommended build is
   released, and a Latest build until 2 weeks after the next one. Builds older than 3 months
   cannot be joined from the server browser.
-- The role's default is build 35245, the Recommended build on 2026-10-21, with the sha256 of its
+- The role's default is build 38435, the Recommended build on 2027-01-01, with the sha256 of its
   official download recorded that day.
 
 ### Find the Recommended build and its support end
@@ -42,7 +42,7 @@ to the date its support ends (`9999-12-31` means no end date is set yet):
 ```bash
 api=https://changelogs-live.fivem.net/api/changelog/versions/linux/server
 curl -fsS "$api" | jq '{recommended, recommended_download, latest}'
-curl -fsS "$api" | jq -r --arg build 35245 '.support_policy[$build]'
+curl -fsS "$api" | jq -r --arg build 38435 '.support_policy[$build]'
 ```
 
 Compare `recommended` with the build in `fxserver_build` (or with the metric
@@ -61,9 +61,9 @@ Compare `recommended` with the build in `fxserver_build` (or with the metric
 2. Set all three values together in your inventory:
 
    ```yaml
-   fxserver_build: 35245
-   fxserver_artifact_url: https://runtime.fivem.net/artifacts/fivem/build_proot_linux/master/35245-6efb47dff473c0e2a12fb50b08d74c0eb24a50d5/fx.tar.xz
-   fxserver_artifact_sha256: 16fcffd53a30a3909cbb2cfd26f89f950a59452792cafd0eda2174bdfeef9b2f
+   fxserver_build: 38435
+   fxserver_artifact_url: https://cfx-downloads.akamaized.net/prod/01a23105-a67f-78e3-9b08-b9484342f464/fx.tar.xz
+   fxserver_artifact_sha256: 1b58507f68086ca3578c187f31e7b4a2259b7192d76b0c80cfc1af682fdf2be9
    ```
 
 3. Run the playbook against a test host first, then against the production host. For each
@@ -104,7 +104,7 @@ playbook run switches forward again. To restore data from a backup as well, see 
 ### Under txAdmin
 
 txAdmin ships with every server build, so updating `fxserver_build` also updates txAdmin (build
-35245 ships txAdmin 8.1.1). With `fxserver_mode: txadmin` the role's health check waits for
+38435 ships txAdmin 8.1.2). With `fxserver_mode: txadmin` the role's health check waits for
 txAdmin's web page, not for the game server: after the update, check in txAdmin, or with
 `curl -fsS http://127.0.0.1:30120/info.json`, that txAdmin started the game server again. The
 txadmin role checks its `TXHOST_*` values against the rules of txAdmin 8.1.1; before you move to a
