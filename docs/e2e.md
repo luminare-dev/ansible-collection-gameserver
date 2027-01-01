@@ -4,7 +4,8 @@
 build and a real license key on a throwaway Hetzner Cloud CX23 server. It runs both modes twice
 (the second run must report `changed=0`), checks the host with
 [`tests/e2e/check.yml`](../tests/e2e/check.yml), checks that port 40120 is closed from outside,
-and deletes everything it created at the end. It has not run yet.
+and deletes everything it created at the end. Last passed on 2027-01-01 with build 35245 on
+Debian 13. Ubuntu 24.04 has not been run this way yet.
 
 It only starts by hand, in the protected environment `e2e`, and is skipped unless the repository
 variable `E2E_ENABLED` is `true`.
