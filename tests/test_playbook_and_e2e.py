@@ -199,6 +199,14 @@ class EndToEndWorkflowTest(unittest.TestCase):
             self.assertIn(kind, last["run"])
         self.assertIn('--selector "${E2E_LABEL}"', last["run"])
         self.assertIn('left', last["run"])
+        # hcloud prints an empty list as one empty line, which "wc -l" would count as a leftover.
+        self.assertNotIn("wc -l", last["run"])
+
+    def test_a_failure_shows_the_server_log_before_the_clean_up(self):
+        names = [s.get("name", "") for s in self.steps]
+        log = next(i for i, s in enumerate(self.steps) if "journalctl -u fxserver" in s.get("run", ""))
+        self.assertIn("failure()", self.steps[log]["if"])
+        self.assertLess(log, len(names) - 1)
 
     def test_runs_the_playbook_twice_per_mode_and_both_checks(self):
         runs = "\n".join(s.get("run", "") for s in self.steps)
