@@ -224,6 +224,15 @@ jobs:
             exit 1
           fi
 
+      - name: Show the service state and the server log after a failure
+        if: ${{ failure() && steps.server.outputs.ip != '' }}
+        env:
+          SERVER_IP: ${{ steps.server.outputs.ip }}
+        run: |
+          ssh -i "$RUNNER_TEMP/e2e_key" -o BatchMode=yes -o ConnectTimeout=10 \
+            -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$RUNNER_TEMP/known_hosts" "root@${SERVER_IP}" \
+            "systemctl status fxserver --no-pager --lines=0; journalctl -u fxserver --no-pager --lines=200; ss -lntu" || true
+
       - name: Write the timings to the job summary
         if: ${{ always() }}
         run: |
@@ -252,7 +261,9 @@ jobs:
           done
           left=0
           for kind in server firewall ssh-key; do
-            count="$(hcloud "${kind}" list --selector "${E2E_LABEL}" -o noheader | wc -l)"
+            # An empty list is printed as one empty line, so only lines with an ID count.
+            ids="$(hcloud "${kind}" list --selector "${E2E_LABEL}" -o noheader -o columns=id)"
+            count="$(grep -c '[0-9]' <<< "${ids}" || true)"
             echo "${kind}: ${count} left"
             left=$(( left + count ))
           done
