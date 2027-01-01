@@ -8,6 +8,15 @@ the Conventional Commit titles of the merged pull requests; do not edit entries 
 <!-- release-please inserts each new release above the first line that starts with "## ["
      (or "## " and a digit). Keep the "Origin" entry below as the last entry of this file. -->
 
+## [0.2.2](https://github.com/luminare-dev/ansible-collection-gameserver/compare/v0.2.1...v0.2.2) (2027-01-01)
+
+
+### Fixed
+
+* **e2e:** count leftovers correctly and show the server log on failure ([#36](https://github.com/luminare-dev/ansible-collection-gameserver/issues/36)) ([edbecb0](https://github.com/luminare-dev/ansible-collection-gameserver/commit/edbecb016be7ee697f405ab8405a9d72b8e4e2fe))
+* **e2e:** read /info.json without a JSON content type ([#40](https://github.com/luminare-dev/ansible-collection-gameserver/issues/40)) ([def4a07](https://github.com/luminare-dev/ansible-collection-gameserver/commit/def4a07d2bbdae5960cbed446939d794f369bbc7))
+* **fxserver:** keep the server running under systemd ([#39](https://github.com/luminare-dev/ansible-collection-gameserver/issues/39)) ([c1eaaa5](https://github.com/luminare-dev/ansible-collection-gameserver/commit/c1eaaa506b5e5b70632e960f97b6754fd2cda71d))
+
 ## [0.2.1](https://github.com/luminare-dev/ansible-collection-gameserver/compare/v0.2.0...v0.2.1) (2026-12-25)
 
 
