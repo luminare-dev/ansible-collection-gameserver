@@ -6,9 +6,9 @@
 # Base images are pinned by digest (pulled and checked 2026-10-21). Dependabot's docker ecosystem
 # reads the FROM lines below and proposes digest updates (.github/dependabot.yml).
 {% if item.image == 'gs-debian13' %}
-FROM debian:trixie@sha256:4c25275446ca371766b8b093c696782eabce06263fccacb8d5d813b3dc44b308
+FROM debian:trixie@sha256:db311a288aef4e4e0a3c2c1de9a948150774c7a16ac449fc117c899faff8902c
 {% elif item.image == 'gs-ubuntu2404' %}
-FROM ubuntu:24.04@sha256:fe81560990fae86dc4743202b2cb4d3df98d0bcf949173cecef15ce1127ef852
+FROM ubuntu:24.04@sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09
 {% else %}
 {{ molecule_platform_image_must_be_gs_debian13_or_gs_ubuntu2404 }}
 {% endif %}
