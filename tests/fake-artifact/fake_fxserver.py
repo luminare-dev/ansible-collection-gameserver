@@ -465,7 +465,7 @@ def make_txadmin_handler(txadmin: FakeTxAdmin) -> type[BaseHTTPRequestHandler]:
 
 
 def serve(httpds: list[ThreadingHTTPServer], name: str) -> int:
-    """Serve every server in its own thread until SIGTERM, then close them and return 0."""
+    """Serve every server in its own thread until SIGTERM (return 0) or the end of stdin (return 1)."""
 
     def stop(signum: int, _frame: object) -> None:
         raise SystemExit(0)
@@ -474,8 +474,11 @@ def serve(httpds: list[ThreadingHTTPServer], name: str) -> int:
     for httpd in httpds:
         threading.Thread(target=httpd.serve_forever, daemon=True).start()
     try:
-        while True:
-            time.sleep(3600)
+        # Like the real server: the end of the console input (stdin) counts as Ctrl-C.
+        while os.read(0, 4096):
+            pass
+        print("-> Quitting: Ctrl-C pressed in server console.", flush=True)
+        return 1
     except SystemExit:
         return 0
     finally:

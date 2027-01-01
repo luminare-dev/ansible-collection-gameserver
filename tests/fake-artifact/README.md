@@ -20,6 +20,8 @@ What the fake answers on the TCP endpoint from `endpoint_add_tcp` (default `0.0.
 | `/players.json` | synthetic players only: `player-1`, `license:000…1`, endpoint `127.0.0.1` |
 | `/perf/` | `tickTime` histograms for `svMain`, `svNetwork` and `svSync` in the Prometheus text format. When `sv_prometheusBasicAuthUser` or `sv_prometheusBasicAuthPassword` is set, only with exactly these HTTP basic auth credentials (401 otherwise); when both are empty, to anyone, as build 35245 does (without its rate limit) |
 
+Like the real server, the fake quits (exit status 1) when its console input (stdin) ends.
+
 The request log lists method, path and status only, never client addresses or query strings.
 
 ## txAdmin mode

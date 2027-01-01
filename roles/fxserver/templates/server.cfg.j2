@@ -1,4 +1,5 @@
 # {{ ansible_managed }}
+# No semicolons in comments: the server runs the text after one as a command.
 # Minimal server.cfg written by luminare.gameserver.fxserver (fxserver_cfg). Secrets such as the
 # license key are in secrets.cfg (mode 0600), which the last line runs.
 {% set cfg = __fxserver_cfg %}
@@ -10,7 +11,7 @@ sets sv_projectName "{{ cfg.project_name }}"
 sets sv_projectDesc "{{ cfg.project_desc }}"
 sets locale "{{ cfg.locale }}"
 sv_maxclients {{ cfg.max_clients | int }}
-set onesync {{ cfg.onesync }}
+# onesync is set on the command line of fxserver.service: it cannot be changed from this file.
 {% if cfg.enforce_game_build | string | length > 0 %}
 sv_enforceGameBuild {{ cfg.enforce_game_build }}
 {% endif %}
@@ -32,7 +33,7 @@ sets sv_appearAllowlisted true
 sv_scriptHookAllowed 0
 # No sv_endpointPrivacy: builds from July 2026 on (35245 included) never show player addresses on
 # the HTTP endpoints and warn that the setting was removed when it is set to true.
-# 1 blocks requests to the JSON endpoints that carry a Via header (sent through a proxy); 2 also
+# 1 blocks requests to the JSON endpoints that carry a Via header (sent through a proxy). 2 also
 # blocks requests with an Upgrade-Insecure-Requests header (browsers). Blocked requests get
 # "Nope." and the sending address is blocked. The role's health check sends neither header.
 set sv_requestParanoia {{ cfg.request_paranoia | int }}

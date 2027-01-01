@@ -137,6 +137,7 @@ class FakeServerTest(unittest.TestCase):
         art = unpack(35245)
         # Started like the role's unit does: run.sh of the artifact with +exec server.cfg.
         cls.proc = subprocess.Popen(["bash", str(art / "run.sh"), "+exec", "server.cfg"], cwd=cls.cwd,
+                                    stdin=subprocess.PIPE,
                                     stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
                                     env={**os.environ, "FAKE_CLIENTS": "2"})
         cls.base = f"http://127.0.0.1:{cls.port}"
@@ -212,7 +213,8 @@ class PerfWithoutCredentialsTest(unittest.TestCase):
     def test_perf_answers_without_credentials(self):
         port = free_port()
         proc = subprocess.Popen([sys.executable, "-I", str(FAKE_DIR / "fake_fxserver.py"), "+exec", "server.cfg"],
-                                cwd=server_data(port, perf=False), stdout=subprocess.PIPE,
+                                cwd=server_data(port, perf=False), stdin=subprocess.PIPE,
+                                stdout=subprocess.PIPE,
                                 stderr=subprocess.STDOUT, text=True)
         try:
             deadline = time.monotonic() + 20
@@ -233,6 +235,21 @@ class PerfWithoutCredentialsTest(unittest.TestCase):
         self.assertIn("/perf/ basic auth off (open to anyone)", output)
 
 
+class ConfigTemplateTest(unittest.TestCase):
+    """Rules of the real server that the fake does not model (seen in the run of 2027-01-01)."""
+
+    def test_no_semicolon_in_comments(self):
+        # The server runs the text after a semicolon as a command, in comments too.
+        for path in (ROOT / "roles" / "fxserver" / "templates").glob("*.cfg.j2"):
+            for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+                if line.startswith("#"):
+                    self.assertNotIn(";", line, f"{path.name}:{number}")
+
+    def test_onesync_is_not_set_in_the_config_file(self):
+        text = (ROOT / "roles" / "fxserver" / "templates" / "server.cfg.j2").read_text(encoding="utf-8")
+        self.assertNotIn("set onesync", text)
+
+
 class StartupTest(unittest.TestCase):
     def run_fake(self, cwd: Path) -> subprocess.CompletedProcess:
         return subprocess.run([sys.executable, "-I", str(FAKE_DIR / "fake_fxserver.py"), "+exec", "server.cfg"],
@@ -243,6 +260,14 @@ class StartupTest(unittest.TestCase):
         self.assertEqual(out.returncode, 1)
         self.assertIn("sv_licenseKey is not set", out.stderr)
 
+    def test_end_of_the_console_input_stops_the_server(self):
+        # systemd's default input (/dev/null) ends at once, and the real server takes that as Ctrl-C.
+        out = subprocess.run([sys.executable, "-I", str(FAKE_DIR / "fake_fxserver.py"), "+exec", "server.cfg"],
+                             cwd=server_data(free_port()), stdin=subprocess.DEVNULL, capture_output=True,
+                             text=True, timeout=30)
+        self.assertEqual(out.returncode, 1)
+        self.assertIn("Quitting: Ctrl-C pressed", out.stdout)
+
     def test_missing_config_file_fails(self):
         out = self.run_fake(temp_dir("fake-empty-"))
         self.assertEqual(out.returncode, 1)
@@ -252,8 +277,9 @@ class StartupTest(unittest.TestCase):
 def start_txadmin(art: Path, cwd: Path, env: dict[str, str]) -> subprocess.Popen:
     """Start run.sh without +exec (txAdmin mode), as the unit of fxserver_mode: txadmin does."""
     clean = {k: v for k, v in os.environ.items() if not k.startswith("TXHOST_")}
-    return subprocess.Popen(["bash", str(art / "run.sh")], cwd=cwd, stdout=subprocess.PIPE,
-                            stderr=subprocess.STDOUT, text=True, env={**clean, "FAKE_CLIENTS": "2", **env})
+    return subprocess.Popen(["bash", str(art / "run.sh")], cwd=cwd, stdin=subprocess.PIPE,
+                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+                            env={**clean, "FAKE_CLIENTS": "2", **env})
 
 
 def wait_for(url: str, proc: subprocess.Popen) -> None:
