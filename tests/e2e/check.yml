@@ -41,11 +41,14 @@
       register: e2e_info
       when: e2e_mode == 'plain'
 
+    # The real server does not send a JSON content type, so the module sets no "json" value.
     - name: Check the build that answers
       ansible.builtin.assert:
         that:
-          - e2e_info.json.server is search('[.]' ~ e2e_build ~ '( |$)')
-        fail_msg: "/info.json names {{ e2e_info.json.server | default('no server') }}, expected build {{ e2e_build }}."
+          - e2e_server is search('[.]' ~ e2e_build ~ '( |$)')
+        fail_msg: "/info.json names {{ e2e_server }}, expected build {{ e2e_build }}."
+      vars:
+        e2e_server: "{{ (e2e_info.content | from_json).server | default('no server') }}"
       when: e2e_mode == 'plain'
 
     - name: Query txAdmin's web page
