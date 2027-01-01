@@ -170,8 +170,8 @@
     - name: Check that the fake game server still starts (build 35245, settings from server.cfg)
       ansible.builtin.assert:
         that:
-          - txadmin_test_info.json.server == 'FXServer-master SERVER v1.0.0.35245 linux'
-          - txadmin_test_info.json.vars.sv_maxClients == '40'
+          - (txadmin_test_info.content | from_json).server == 'FXServer-master SERVER v1.0.0.35245 linux'
+          - (txadmin_test_info.content | from_json).vars.sv_maxClients == '40'
 
     - name: Read admins.json, which txAdmin wrote from TXHOST_DEFAULT_ACCOUNT
       ansible.builtin.slurp:

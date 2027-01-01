@@ -125,7 +125,7 @@
 
     - name: Check the answers (build 35245, settings from server.cfg, synthetic players)
       vars:
-        info: "{{ fxserver_test_endpoints.results[0].json }}"
+        info: "{{ fxserver_test_endpoints.results[0].content | from_json }}"
         dynamic: "{{ fxserver_test_endpoints.results[1].json }}"
         players: "{{ fxserver_test_endpoints.results[2].json }}"
       ansible.builtin.assert:
@@ -396,7 +396,7 @@
     - name: Check that the restored server runs with the restored server.cfg
       ansible.builtin.assert:
         that:
-          - fxserver_test_restored_info.json.vars.sv_projectName == 'Molecule test'
+          - (fxserver_test_restored_info.content | from_json).vars.sv_projectName == 'Molecule test'
 
     - name: Remove the folders that were moved aside
       ansible.builtin.file:

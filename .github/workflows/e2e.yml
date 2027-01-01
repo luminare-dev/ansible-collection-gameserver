@@ -173,6 +173,7 @@ jobs:
           EOF
 
       - name: Prepare the firewall layout of the base role on the server
+        id: prepare
         run: |
           set -euo pipefail
           ansible-playbook -i "$RUNNER_TEMP/inventory" tests/e2e/prepare.yml
@@ -197,7 +198,10 @@ jobs:
           curl -fsS --max-time 10 "http://${SERVER_IP}:30120/info.json" \
             | jq -e '.server | test("[.]35245( |$)")'
 
+      # Also after a failed check of plain mode, so that one run tests both modes.
       - name: txAdmin mode (the example inventory as it is), two runs (the second must report changed=0)
+        id: txadmin
+        if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
         run: |
           set -euo pipefail
           for run in 1 2; do
@@ -209,6 +213,7 @@ jobs:
           grep -E '^e2e-server +: ok=[0-9]+ +changed=0 +unreachable=0 +failed=0 ' "$RUNNER_TEMP/txadmin-2.log"
 
       - name: txAdmin mode, checks on the server and port 40120 closed from this runner
+        if: ${{ !cancelled() && steps.txadmin.outcome == 'success' }}
         env:
           SERVER_IP: ${{ steps.server.outputs.ip }}
         run: |

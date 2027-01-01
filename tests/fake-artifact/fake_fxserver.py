@@ -330,7 +330,8 @@ def make_handler(server: FakeServer, log_requests: bool = True) -> type[BaseHTTP
         def do_GET(self) -> None:  # noqa: N802 (http.server naming)
             path = self.path.split("?", 1)[0]
             if path == "/info.json":
-                self.send_json(server.info())
+                # Like the real server: JSON without a JSON content type.
+                self.send_body(200, json.dumps(server.info()).encode("utf-8"), "text/plain")
             elif path == "/dynamic.json":
                 self.send_json(server.dynamic())
             elif path == "/players.json":
