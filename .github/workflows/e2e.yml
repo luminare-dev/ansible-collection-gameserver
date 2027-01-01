@@ -231,7 +231,8 @@ jobs:
         run: |
           ssh -i "$RUNNER_TEMP/e2e_key" -o BatchMode=yes -o ConnectTimeout=10 \
             -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$RUNNER_TEMP/known_hosts" "root@${SERVER_IP}" \
-            "systemctl status fxserver --no-pager --lines=0; journalctl -u fxserver --no-pager --lines=200; ss -lntu" || true
+            "systemctl status fxserver --no-pager --lines=0;
+             journalctl -u fxserver --no-pager --lines=200; ss -lntu" || true
 
       - name: Write the timings to the job summary
         if: ${{ always() }}
