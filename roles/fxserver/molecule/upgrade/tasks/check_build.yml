@@ -22,6 +22,7 @@
   ansible.builtin.find:
     paths: /opt/fxserver/artifacts
     file_type: directory
+    hidden: true
   register: fxserver_test_dirs
 
 - name: Check which builds are on disk

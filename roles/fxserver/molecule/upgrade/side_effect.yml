@@ -249,6 +249,7 @@
         - {project_desc: "Line one\nquit"}
         - {resources: ["fake; quit"]}
         - {enforce_game_build: "3095; quit"}
+        - {enforce_game_build: "3095\n"}
       loop_control:
         loop_var: fxserver_test_cfg
 

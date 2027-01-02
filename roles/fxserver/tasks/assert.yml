@@ -77,7 +77,8 @@
   vars:
     __fxserver_cfg_strings: >-
       {{ [__fxserver_cfg.endpoint, __fxserver_cfg.hostname, __fxserver_cfg.project_name,
-          __fxserver_cfg.project_desc, __fxserver_cfg.locale] }}
+          __fxserver_cfg.project_desc, __fxserver_cfg.locale, __fxserver_cfg.enforce_game_build]
+         + __fxserver_cfg.resources }}
   when: fxserver_server_data_repo | length == 0
 
 - name: Summarise the secret settings without their values

@@ -82,8 +82,8 @@ argument_specs:
         type: dict
         default: {}
         description:
-          - Settings for the templated server.cfg (only without fxserver_server_data_repo); keys
-            left out keep their defaults.
+          - Settings for the templated server.cfg (without fxserver_server_data_repo, except onesync,
+            which always applies in plain mode); keys left out keep their defaults.
         options:
           endpoint:
             type: str
