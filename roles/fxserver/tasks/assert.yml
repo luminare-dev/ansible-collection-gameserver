@@ -46,31 +46,39 @@
     quiet: true
   loop: "{{ fxserver_firewall_sources }}"
 
+- name: Check the onesync setting (it goes on the command line of the unit)
+  ansible.builtin.assert:
+    that:
+      - __fxserver_cfg.onesync in ['on', 'legacy', 'off']
+    fail_msg: "fxserver_cfg: onesync must be on, legacy or off (quote on and off in YAML)."
+    quiet: true
+
 - name: Check the server.cfg settings (limits from the platform documentation)
   ansible.builtin.assert:
     that:
       - __fxserver_cfg.hostname | length <= 120
       - __fxserver_cfg.project_name | length <= 40
       - __fxserver_cfg.project_desc | length <= 250
-      - __fxserver_cfg.onesync in ['on', 'legacy', 'off']
       - __fxserver_cfg.max_clients | int >= 1 and __fxserver_cfg.max_clients | int <= 2048
       - __fxserver_cfg.max_clients | int < 32 or __fxserver_cfg.onesync in ['on', 'legacy']
       - __fxserver_cfg.max_clients | int <= 64 or __fxserver_cfg.onesync == 'on'
       - (__fxserver_cfg | dict2items | map(attribute='key') | difference(__fxserver_cfg_defaults.keys())) | length == 0
       - __fxserver_cfg_strings | map('string') | select('search', '["\r\n]') | list | length == 0
+      - __fxserver_cfg.enforce_game_build | string is match('^[A-Za-z0-9_]*$')
       - __fxserver_cfg.resources | map('string') | reject('match', '^[A-Za-z0-9_.-]+$') | list | length == 0
     fail_msg: >-
-      fxserver_cfg: hostname at most 120 characters, project_name 40, project_desc 250; onesync is
-      on, legacy or off; max_clients 1-2048, from 32 it needs onesync on or legacy and above 64
-      onesync on; endpoint, hostname, project_name, project_desc, locale and enforce_game_build
-      without quotes or line breaks (they are written into quoted server.cfg lines); resources
-      only letters, digits, "_", "." and "-"; known keys only
+      fxserver_cfg: hostname at most 120 characters, project_name 40, project_desc 250;
+      max_clients 1-2048, from 32 it needs onesync on or legacy and above 64 onesync on;
+      endpoint, hostname, project_name, project_desc and locale without quotes or line breaks
+      (they are written into quoted server.cfg lines); enforce_game_build only letters, digits
+      and "_"; resources only letters, digits, "_", "." and "-"; known keys only
       ({{ __fxserver_cfg_defaults.keys() | join(', ') }}).
     quiet: true
   vars:
     __fxserver_cfg_strings: >-
       {{ [__fxserver_cfg.endpoint, __fxserver_cfg.hostname, __fxserver_cfg.project_name,
-          __fxserver_cfg.project_desc, __fxserver_cfg.locale, __fxserver_cfg.enforce_game_build] }}
+          __fxserver_cfg.project_desc, __fxserver_cfg.locale, __fxserver_cfg.enforce_game_build]
+         + __fxserver_cfg.resources }}
   when: fxserver_server_data_repo | length == 0
 
 - name: Summarise the secret settings without their values

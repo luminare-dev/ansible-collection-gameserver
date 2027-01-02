@@ -15,6 +15,7 @@ import contextlib
 import io
 import json
 import os
+import re
 import shutil
 import socket
 import subprocess
@@ -108,12 +109,14 @@ class ArchiveTest(unittest.TestCase):
             files = {m.name: m for m in tar.getmembers() if m.isfile()}
             self.assertEqual(sorted(files), [
                 "alpine/opt/cfx-server/FAKE-ARTIFACT.txt",
+                "alpine/opt/cfx-server/FXServer",
                 "alpine/opt/cfx-server/build",
                 "alpine/opt/cfx-server/fake_fxserver.py",
                 "run.sh",
             ])
             self.assertEqual(files["run.sh"].mode, 0o755)
             self.assertEqual(tar.extractfile("alpine/opt/cfx-server/build").read(), b"35245\n")
+            self.assertEqual(tar.extractfile("alpine/opt/cfx-server/FXServer").read(), b"v1.0.0.35245 linux\n")
             note = tar.extractfile("alpine/opt/cfx-server/FAKE-ARTIFACT.txt").read().decode()
             self.assertIn("not FXServer", note)
 
@@ -243,11 +246,28 @@ class ConfigTemplateTest(unittest.TestCase):
         for path in (ROOT / "roles" / "fxserver" / "templates").glob("*.cfg.j2"):
             for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
                 if line.startswith("#"):
+                    line = line.replace("{{ ansible_managed | replace(';', ',') }}", "")
                     self.assertNotIn(";", line, f"{path.name}:{number}")
 
     def test_onesync_is_not_set_in_the_config_file(self):
         text = (ROOT / "roles" / "fxserver" / "templates" / "server.cfg.j2").read_text(encoding="utf-8")
         self.assertNotIn("set onesync", text)
+
+
+class DefaultBuildTest(unittest.TestCase):
+    def test_default_download_is_the_same_everywhere(self):
+        defaults = (ROOT / "roles/fxserver/defaults/main.yml").read_text(encoding="utf-8")
+        build = re.search(r"^fxserver_build: (\d+)$", defaults, re.M)[1]
+        sha256 = re.search(r"^fxserver_artifact_sha256: ([0-9a-f]{64})$", defaults, re.M)[1]
+        url = re.search(r"^  (https://\S+/fx\.tar\.xz)$", defaults, re.M)[1]
+        for path, values in (("roles/fxserver/meta/argument_specs.yml", (build, sha256, url)),
+                             ("roles/fxserver/README.md", (build, sha256)),
+                             ("docs/upgrade.md", (build, sha256, url)),
+                             ("tests/e2e/check.yml", (f"e2e_build: {build}",)),
+                             (".github/workflows/e2e.yml", (f"[.]{build}( |$)",))):
+            text = (ROOT / path).read_text(encoding="utf-8")
+            for value in values:
+                self.assertIn(value, text, path)
 
 
 class StartupTest(unittest.TestCase):

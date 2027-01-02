@@ -60,7 +60,7 @@ see [Installation](docs/install.md) for the release tarball and `requirements.ym
 
 - ansible-core 2.21 or later, Python 3.12 or later on the controller
 - Debian 13 or Ubuntu 24.04 (x86_64) on the managed hosts
-- Server build 35245 by default (txAdmin 8.1.1); see the [upgrade guide](docs/upgrade.md#which-build-to-run)
+- Server build 38435 by default (txAdmin 8.1.2); see the [upgrade guide](docs/upgrade.md#which-build-to-run)
 - Prometheus 2.43 or later for `gameserver_observability`
 
 The tests run the roles in Molecule with a fake server build, not a real one.

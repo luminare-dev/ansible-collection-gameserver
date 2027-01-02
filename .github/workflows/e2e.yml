@@ -196,7 +196,7 @@ jobs:
           set -euo pipefail
           ansible-playbook -i "$RUNNER_TEMP/inventory" tests/e2e/check.yml -e e2e_mode=plain
           curl -fsS --max-time 10 "http://${SERVER_IP}:30120/info.json" \
-            | jq -e '.server | test("[.]35245( |$)")'
+            | jq -e '.server | test("[.]38435( |$)")'
 
       # Also after a failed check of plain mode, so that one run tests both modes.
       - name: txAdmin mode (the example inventory as it is), two runs (the second must report changed=0)

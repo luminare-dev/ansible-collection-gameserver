@@ -17,12 +17,11 @@ __fxserver_cfg_defaults:
   resources: []
   extra_lines: []
 __fxserver_cfg: "{{ __fxserver_cfg_defaults | combine(fxserver_cfg) }}"
-# Arguments of run.sh in the unit. Without "+exec" it starts txAdmin. onesync only works here, and only
-# for the templated server.cfg: txAdmin passes its own value, and a server-data repository decides itself.
+# Arguments of run.sh in the unit. Without "+exec" it starts txAdmin, which passes its own onesync
+# value. In plain mode onesync only works here, also with a server-data repository.
 __fxserver_start_args: >-
   {{ '' if fxserver_mode == 'txadmin'
-     else (' +set onesync ' ~ __fxserver_cfg.onesync if fxserver_server_data_repo | length == 0 else '')
-          ~ ' +exec server.cfg' }}
+     else ' +set onesync ' ~ __fxserver_cfg.onesync ~ ' +exec server.cfg' }}
 
 # /perf/ basic auth (sv_prometheusBasicAuthUser/Password in secrets.cfg). This role writes
 # secrets.cfg, so it also reads the observability toggle of luminare.gameserver.txadmin

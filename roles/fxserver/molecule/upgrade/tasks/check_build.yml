@@ -22,6 +22,7 @@
   ansible.builtin.find:
     paths: /opt/fxserver/artifacts
     file_type: directory
+    hidden: true
   register: fxserver_test_dirs
 
 - name: Check which builds are on disk
@@ -57,6 +58,7 @@
         (fxserver_test_info.content | from_json).server
         == 'FXServer-master SERVER v1.0.0.' ~ fxserver_test_current ~ ' linux'
       - (fxserver_test_info.content | from_json).vars.sv_projectName == 'Molecule upgrade'
+      - (fxserver_test_info.content | from_json).vars.onesync_enabled == 'true'
 
 - name: Read the textfile metrics
   ansible.builtin.slurp:

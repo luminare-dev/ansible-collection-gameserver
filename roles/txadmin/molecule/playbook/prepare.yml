@@ -1,4 +1,4 @@
-# The fake build 35245 on the test host, then the firewall layout of the end-to-end run
+# The fake build 38435 on the test host, then the firewall layout of the end-to-end run
 # (tests/e2e/prepare.yml: nftables with input policy drop, SSH open, drop-ins included last).
 - name: Build the fake server artifact on the controller
   hosts: localhost
@@ -7,17 +7,17 @@
     repo_root: "{{ lookup('ansible.builtin.env', 'MOLECULE_PROJECT_DIRECTORY') }}/../.."
     fake_out: "{{ lookup('ansible.builtin.env', 'MOLECULE_EPHEMERAL_DIRECTORY') }}/fake"
   tasks:
-    - name: Build fake build 35245
+    - name: Build fake build 38435
       ansible.builtin.command:
         argv:
           - "{{ ansible_playbook_python }}"
           - -I
           - "{{ repo_root }}/tests/fake-artifact/build.py"
           - --build
-          - "35245"
+          - "38435"
           - --out
-          - "{{ fake_out }}/35245/fx.tar.xz"
-        creates: "{{ fake_out }}/35245/fx.tar.xz"
+          - "{{ fake_out }}/38435/fx.tar.xz"
+        creates: "{{ fake_out }}/38435/fx.tar.xz"
 
 - name: Copy the fake build and install the check tools
   hosts: all
@@ -33,7 +33,7 @@
 
     - name: Create the folder for the fake artifact
       ansible.builtin.file:
-        path: /opt/fake/35245
+        path: /opt/fake/38435
         state: directory
         owner: root
         group: root
@@ -41,8 +41,8 @@
 
     - name: Copy the fake artifact to the test host
       ansible.builtin.copy:
-        src: "{{ fake_out }}/35245/fx.tar.xz"
-        dest: /opt/fake/35245/fx.tar.xz
+        src: "{{ fake_out }}/38435/fx.tar.xz"
+        dest: /opt/fake/38435/fx.tar.xz
         owner: root
         group: root
         mode: "0644"
