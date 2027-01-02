@@ -8,6 +8,13 @@ the Conventional Commit titles of the merged pull requests; do not edit entries 
 <!-- release-please inserts each new release above the first line that starts with "## ["
      (or "## " and a digit). Keep the "Origin" entry below as the last entry of this file. -->
 
+## [0.3.0](https://github.com/luminare-dev/ansible-collection-gameserver/compare/v0.2.2...v0.3.0) (2027-01-02)
+
+
+### Added
+
+* **fxserver:** run build 38435 by default ([#42](https://github.com/luminare-dev/ansible-collection-gameserver/issues/42)) ([9d35226](https://github.com/luminare-dev/ansible-collection-gameserver/commit/9d352261fc1d38fccbaa1ee3f8fccad09dc08349))
+
 ## [0.2.2](https://github.com/luminare-dev/ansible-collection-gameserver/compare/v0.2.1...v0.2.2) (2027-01-01)
 
 
