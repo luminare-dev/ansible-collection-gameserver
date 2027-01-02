@@ -16,8 +16,8 @@ All settings are checked before the first change, and the license key is never p
 /opt/fxserver/                    fxserver:fxserver 0750 (home of the service user)
 ├── artifacts/
 │   ├── 35245/                    an unpacked build (run.sh at the top)
-│   ├── 35246/
-│   ├── current -> .../35246      the build the unit runs
+│   ├── 38435/
+│   ├── current -> .../38435      the build the unit runs
 │   └── previous -> .../35245     the rollback target
 ├── server-data/                  working directory: server.cfg, secrets.cfg (0600), resources
 └── txData/
@@ -126,8 +126,7 @@ The template also writes `sv_scriptHookAllowed 0`, and no `rcon_password` (the r
 stays off). It leaves out `sv_endpointPrivacy`: builds from July 2026 on (35245 included) never
 show player addresses on the HTTP endpoints and print a warning when the setting is set to true.
 
-The template also writes `sv_scriptHookAllowed 0` and no `rcon_password`. Gameplay-related
-settings (`sv_pureLevel`, `sv_entityLockdown`, ...) depend on your resources, so add them with
+Gameplay-related settings (`sv_pureLevel`, `sv_entityLockdown`, ...) depend on your resources, so add them with
 `extra_lines` if you want them. A server-data repository brings its own `server.cfg` instead.
 
 ## `/perf/`
@@ -190,5 +189,6 @@ molecule test                    # default scenario
 molecule test -s upgrade         # update and rollback
 ```
 
-Both scenarios use a fake server build (`tests/fake-artifact/`), so the hardened unit has not been
-run against a real build yet.
+Both scenarios use a fake server build (`tests/fake-artifact/`), so they need no license key.
+The real build runs in the manual [end-to-end run](../../docs/e2e.md): the role last passed it on
+2027-01-02 with build 38435 on Debian 13 and Ubuntu 24.04.

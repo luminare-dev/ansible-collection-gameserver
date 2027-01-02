@@ -63,7 +63,7 @@ see [Installation](docs/install.md) for the release tarball and `requirements.ym
 - Server build 38435 by default (txAdmin 8.1.2); see the [upgrade guide](docs/upgrade.md#which-build-to-run)
 - Prometheus 2.43 or later for `gameserver_observability`
 
-The tests run the roles in Molecule with a fake server build, not a real one.
+The tests run the roles in Molecule with a fake server build. The [end-to-end run](docs/e2e.md) uses the real one on a cloud server.
 
 ## Documentation
 
